@@ -75,4 +75,4 @@ Run `./test.sh` after building. Tests synthesize English speech with macOS `say`
 
 The decoder is in `Sources/Whisper.swift`. Transcript cleanup and vocabulary matching live in `Sources/TextCleanup.swift` and `Sources/Vocabulary.swift`. The audio input and 16 kHz resampler are in `Sources/Audio.swift`. The Fn gesture is in `Sources/FnHold.swift`. The shortcut recorder and global keyboard registrations are in `Sources/Shortcuts.swift`. Focus checks and paste logic are in `Sources/Integration.swift`.
 
-[Whisper](https://github.com/openai/whisper), [whisper.cpp](https://github.com/ggml-org/whisper.cpp/releases/tag/v1.9.2) and the [converted model](https://huggingface.co/ggerganov/whisper.cpp/blob/main/ggml-large-v3-turbo.bin) are distributed under MIT licenses. See [Notices](Notices/).
+PromptVoice is licensed under the [MIT License](LICENSE). [Whisper](https://github.com/openai/whisper), [whisper.cpp](https://github.com/ggml-org/whisper.cpp/releases/tag/v1.9.2) and the [converted model](https://huggingface.co/ggerganov/whisper.cpp/blob/main/ggml-large-v3-turbo.bin) are distributed under MIT licenses. See [Notices](Notices/).
