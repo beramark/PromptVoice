@@ -1,0 +1,21 @@
+# Generated bundles, models, framework downloads and test artifacts
+.build/
+*.app/
+*.dSYM/
+*.bin
+*.mlmodelc/
+*.part
+.DS_Store
+xcuserdata/
+
+# Local recordings, diagnostics and signing credentials
+*.wav
+*.aiff
+*.m4a
+*.caf
+*.log
+*.ips
+*.p12
+*.p8
+.env
+.env.*
