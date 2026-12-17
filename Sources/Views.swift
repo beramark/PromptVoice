@@ -24,9 +24,19 @@ struct Dashboard: View {
                 }
                 .padding(14).background(.primary.opacity(0.045), in: .rect(cornerRadius: 16))
                 CleanupCard(session: session)
-                Transcript(session: session)
                 HStack {
-                    Label("Whisper Large v3 Turbo · English", systemImage: "internaldrive").foregroundStyle(.secondary)
+                    if session.phase == .loading {
+                        HStack(spacing: 6) {
+                            ProgressView().controlSize(.mini)
+                            Text(session.message)
+                        }.foregroundStyle(.secondary)
+                    } else if session.phase == .failed {
+                        Label(session.message, systemImage: "exclamationmark.triangle.fill")
+                            .foregroundStyle(.orange).lineLimit(2)
+                    } else {
+                        Label("Whisper Large v3 Turbo · English", systemImage: "internaldrive")
+                            .foregroundStyle(.secondary)
+                    }
                     Spacer()
                     Button("Quit") { NSApp.terminate(nil) }.buttonStyle(.link)
                 }.font(.caption)
@@ -286,59 +296,6 @@ private struct VocabularyEditor: View {
             }
         }
         .padding(22).frame(width: 414)
-    }
-}
-
-private struct Transcript: View {
-    let session: Session
-    var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            HStack {
-                Text(session.isBusy ? "Dictation" : session.message).font(.callout.weight(.medium)).lineLimit(2)
-                Spacer()
-                Button(session.phase == .listening ? "Finish" : "Practice") { session.toggle() }
-                    .disabled(session.phase != .idle && session.phase != .listening)
-            }
-            VStack {
-                if session.phase == .listening {
-                    HStack {
-                        switch session.micSignal {
-                        case .connecting:
-                            ProgressView().controlSize(.small)
-                            Text("Connecting mic…")
-                        case .silentDrop:
-                            Label("Mic audio lost", systemImage: "exclamationmark.triangle.fill").foregroundStyle(.orange)
-                        case .live:
-                            Text("Listening…")
-                            ProgressView(value: session.level).frame(width: 88).tint(coral)
-                        }
-                    }
-                } else if session.phase == .finishing {
-                    HStack {
-                        ProgressView().controlSize(.small)
-                        Text(session.message)
-                    }
-                } else if session.last.isEmpty {
-                    Text("Your latest transcript will appear here.").foregroundStyle(.tertiary)
-                } else {
-                    ScrollView {
-                        Text(verbatim: session.last)
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                            .textSelection(.enabled).lineSpacing(3)
-                    }
-                }
-            }
-            .frame(maxWidth: .infinity, alignment: session.isBusy ? .center : .leading)
-            .frame(height: 48, alignment: session.isBusy ? .center : .top)
-            .padding(12).background(.background, in: .rect(cornerRadius: 10))
-            .overlay { RoundedRectangle(cornerRadius: 10).stroke(.primary.opacity(0.12)) }
-            HStack {
-                Text("Cleared when you quit").font(.caption).foregroundStyle(.secondary)
-                Spacer()
-                Button("Clear") { session.last = "" }
-                Button("Copy") { session.copyLast() }
-            }.controlSize(.small).disabled(session.last.isEmpty || session.isBusy)
-        }
     }
 }
 

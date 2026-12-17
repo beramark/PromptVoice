@@ -312,7 +312,7 @@ final class Session {
         let start = ContinuousClock.now
         recordingStart = start
         target = Destination.current()
-        destinationName = target?.app.localizedName ?? "Practice"
+        destinationName = target?.app.localizedName ?? "PromptVoice"
         waveform = Array(repeating: 0.08, count: 14)
         level = 0
         seconds = 0
@@ -417,7 +417,7 @@ final class Session {
                     scheduleClipboardRestore(swap)
                     complete(dropped ? "Paste sent (mic dropped early)" : "Paste sent to " + destinationName)
                 } else {
-                    complete(target == nil ? "Practice saved in PromptVoice" : "Use Copy in the PromptVoice menu")
+                    complete("Use Copy in the PromptVoice menu")
                 }
             } catch { complete(error.localizedDescription) }
         }

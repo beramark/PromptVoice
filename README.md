@@ -26,10 +26,9 @@ Click the pencil beside **Hold to dictate** or **Toggle dictation**. Press a com
 
 ## Dictate in any app (default shortcuts)
 
-1. Open PromptVoice. Enable Microphone for Fn dictation. Enable Accessibility for automatic paste. Without it, use Copy last transcript in the waveform menu. macOS may also ask for pasteboard access so PromptVoice can restore what you copied.
-2. Use Practice to check recognition. Click Finish to see the transcript in the window.
-3. Click in any text field. Hold **Fn / 🌐** by itself and speak when the floating pill appears. It shows a live waveform, elapsed time, the destination app and a release hint.
-4. Release **Fn** to finish and paste. Keep the text field focused. Review the draft before sending it. Press **Escape** during recording to discard it.
+1. Open PromptVoice. Enable Microphone for Fn dictation. Enable Accessibility for automatic paste. Without it, use **Copy last transcript** in the waveform menu. macOS may also ask for pasteboard access so PromptVoice can restore what you copied.
+2. Click in any text field. Hold **Fn / 🌐** by itself and speak when the floating pill appears. It shows a live waveform, elapsed time, the destination app and a release hint.
+3. Release **Fn** to finish and paste. Keep the text field focused. Review the draft before sending it. Press **Escape** during recording to discard it.
 
 Choose a microphone from **Input** in the dashboard or **Microphone** in the waveform menu. If your preferred microphone is unavailable, PromptVoice falls back to the system default and remembers your choice for when it reconnects.
 
@@ -52,10 +51,10 @@ Open PromptVoice from the waveform menu to adjust **Text Cleanup**. The settings
 ## Privacy and limitations
 
 - PromptVoice checks the selected modifier state for single-key holds. With Accessibility granted, it also observes key presses in other apps to cancel Fn combinations. The shortcut editor reads a key combination while its sheet is open. PromptVoice saves the chosen shortcuts and does not log keystrokes.
-- PromptVoice buffers audio in memory and reuses the buffer on the next recording. It keeps one finished transcript in memory until you clear it, replace it or quit.
+- PromptVoice buffers audio in memory and reuses the buffer on the next recording. It keeps one finished transcript in memory until you replace it or quit.
 - For automatic insertion it checks the frontmost app and, when available, the focused accessibility element. A replacement field in the same window can receive the paste. If the app exposes neither a window nor a field at capture time, PromptVoice relies on the frontmost app and checks for a secure field when available. Keep the intended field selected. The app sends Command-V and never Return. A paste event cannot confirm the receiving app actually inserted the text.
 - The transcript briefly goes through the system clipboard. Clipboard managers and Universal Clipboard may retain it. PromptVoice attempts to restore the original clipboard unless another copy happened meanwhile. If paste fails, use **Copy last transcript** from the waveform menu, then paste manually.
-- Accessibility is optional for practice and manual copy. On macOS 27, the Accessibility permission for apps appears in Device Control and Data Access.
+- Accessibility is optional if you prefer manual copy from the waveform menu. On macOS 27, the Accessibility permission for apps appears in Device Control and Data Access.
 
 ## Troubleshooting
 
@@ -63,7 +62,7 @@ Open PromptVoice from the waveform menu to adjust **Text Cleanup**. The settings
 2. Hold your shortcut and check whether its badge changes color. If it does, wait for the microphone panel. If your keyboard handles Fn internally, use the toggle shortcut instead.
 3. If **Accessibility** still says **Enable** while the macOS switch is on, macOS may have an entry for an older signature. In System Settings → Privacy & Security → Device Control and Data Access (Accessibility on earlier systems), select the old PromptVoice entry and remove it with the minus button. Use the plus button to choose the installed version at `~/Applications/PromptVoice.app` and switch it on. The app checks every two seconds while either permission is missing and every 15 seconds once both are granted.
 4. Wait for both rows to show **Ready**. Test in a text field and keep it focused through the paste.
-5. If no speech is detected, compare **Practice** with a held shortcut using the same sentence. Check whether the waveform moves as you speak. If the transcript is visible but the field is empty, use **Copy last transcript**.
+5. If no speech is detected, check whether the waveform moves as you speak and verify your chosen input device. If pasting fails, use **Copy last transcript** from the waveform menu.
 
 Whisper can make mistakes on names and short phrases, especially with background noise. Review important text before sending or running it.
 
